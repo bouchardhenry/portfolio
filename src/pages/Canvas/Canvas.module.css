@@ -152,23 +152,38 @@
   letter-spacing: 0.08em;
 }
 
-/* A project. The box for the picture always has the same height, so nothing jumps when the picture arrives,
-   and object-fit lets a picture of any shape stand whole inside it */
+/* A project: the same layout for all of them. The frame always has the same size and stands in the middle of the screen, where the logo was.
+   The breadcrumb and the text hang outside it (absolute), so a long text can't push the picture up. */
+.project {
+  position: relative;
+  width: min(88vw, calc(var(--across) * 2.2), calc(52dvh * 16 / 9));
+}
+
+/* cover fills the whole frame and cuts off what sticks out. The top is kept: that is where a web page begins. */
 .picture {
   display: block;
-  width: min(88vw, calc(var(--across) * 2.2));
-  height: min(calc(var(--across) * 1.35), 52dvh);
-  margin: 0 auto;
-  object-fit: contain;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .project p {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50%;
   width: min(27em, 82vw);
-  margin: 1em auto 0;
+  margin-top: 1em;
+  text-wrap: balance; /* lines of about the same length, so no word is left alone on the last one */
   font-size: 0.86em;
 }
 
 .crumbs {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50%;
   margin-bottom: 1em;
   font-size: 0.86em;
   white-space: nowrap;
