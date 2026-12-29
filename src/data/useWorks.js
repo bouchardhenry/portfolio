@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react'
-import { WORKS } from './portfolio'
+import { OWN, WORKS } from './portfolio'
 
 // LABYRINT keeps the list of projects and hands it out as data. A new project there shows up here by itself.
 // It has to be www: without it the address only redirects, and the browser stops a redirect between two sites.
 const API = import.meta.env.VITE_WORKS_API ?? 'https://www.labyrintstudio.com/api/projects'
 
-// url: the project's page on LABYRINT. Without a page of its own there, the name leads straight to the real site.
-const toRow = ({ name, url, site }) => ({ name, link: url.includes('/portfolio/') ? url : site ?? url })
+// Only what the page shows. slug is the last part of the project's address on LABYRINT, and here it becomes #works/slug.
+// A project without a picture has nothing to show yet, so it gets no slug and is only a name.
+const toWork = ({ name, text, image, url }) => ({ name, text, image, slug: image ? url.split('/').pop() : undefined })
+
+// ... opens an object and pours it out. The last one wins, so what this site adds goes on top.
+const withOwn = (work) => ({ ...work, ...OWN[work.name] })
 
 export function useWorks() {
   // Start with the list we already have, so the page is never empty while we wait
-  const [works, setWorks] = useState(WORKS)
+  const [works, setWorks] = useState(() => WORKS.map(withOwn))
 
   useEffect(() => {
     const stop = new AbortController()
@@ -20,9 +24,9 @@ export function useWorks() {
         // fetch only fails by itself when nobody answers. An error page counts as an answer, so we have to check.
         if (!answer.ok) throw new Error(`LABYRINT answered ${answer.status}`)
         const projects = await answer.json()
-        if (projects.length) setWorks(projects.map(toRow))
+        if (projects.length) setWorks(projects.map(toWork).map(withOwn))
       } catch (error) {
-        // No answer? Then the list we started with stays, and every name still leads somewhere.
+        // No answer? Then the list we started with stays, so the names are there, but nothing opens.
         if (error.name !== 'AbortError') console.warn('Showing the saved list of projects:', error.message)
       }
     }
