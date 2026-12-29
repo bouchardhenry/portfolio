@@ -7,7 +7,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    const sections = ['home', 'digital-experience', 'info', 'contact']
+    const sections = ['home', 'digital-experience', 'contact']
 
     const handleScroll = () => {
       const scrollY = window.scrollY + window.innerHeight / 3
@@ -38,7 +38,6 @@ export default function Navbar() {
       </Link>
       <ul className={styles.links}>
         <li><Link to={{ pathname: '/', hash: '#digital-experience' }} className={linkClass('digital-experience')}>digital experience</Link></li>
-        <li><Link to={{ pathname: '/', hash: '#info' }} className={linkClass('info')}>info</Link></li>
         <li><Link to={{ pathname: '/', hash: '#contact' }} className={linkClass('contact')}>contact</Link></li>
       </ul>
     </nav>
