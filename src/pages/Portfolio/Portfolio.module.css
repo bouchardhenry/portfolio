@@ -1,4 +1,4 @@
-/* The same page as labyrintstudio.com/portfolio. If you change the look there, change it here too. */
+/* The same look as labyrintstudio.com/portfolio. If you change it there, change it here too. */
 @font-face {
   font-family: '42dot Sans';
   font-weight: 300 800; /* a variable font: one file holds every weight in this range */
@@ -11,7 +11,6 @@
 .page {
   --ink: #000;
   --paper: #fff;
-  --grey: #8a8a8a;
   --row: 1.3em;
   /* distance to the edge of the screen: 24px, or more where a phone has a notch */
   --top: max(24px, env(safe-area-inset-top));
@@ -49,10 +48,6 @@
 .page a,
 .page a:hover {
   color: var(--paper);
-}
-
-.page li > span {
-  color: var(--grey);
 }
 
 .page a:focus-visible {

@@ -3,24 +3,28 @@
 
 export const NAME = 'HENRY BOUCHARD'
 
-// The most recent first. Without a link the name is shown dimmed, as ordinary text.
+// The studio. Everything after # is a place inside the page: LABYRINT reads it and opens Works by itself.
+const LABYRINT = 'https://www.labyrintstudio.com/'
+
+// The most recent first. Every project leads to Works on LABYRINT, so here it is enough to write the name.
 // The font has no É, so names are written without it.
 export const WORKS = [
-  { name: 'Fortnox', link: 'https://www.fortnox.se' },
-  { name: 'Fox in the Snow', link: 'https://foxinthesnow.se' },
-  { name: 'Sveavaccin', link: 'https://sveavaccin.se' },
-  { name: 'Sole Search', link: 'https://webbshop-2026-fe.vercel.app/' },
-  { name: 'Newly', link: 'https://newly.app/' },
-  { name: 'Pokedex Explorer', link: 'https://bouchardhenry.github.io/Pokemon-app-2/#/' },
-  { name: 'Madreema', link: 'https://madreema.com' },
-  { name: 'Halo Mind', link: 'https://productivity-app-six-phi.vercel.app/' },
-  { name: 'Prisjakt' },
-  { name: 'A Collective' },
-  { name: 'BLG Entertainment' },
-]
+  'Fortnox',
+  'Fox in the Snow',
+  'Sveavaccin',
+  'Sole Search',
+  'Newly',
+  'Pokedex Explorer',
+  'Madreema',
+  'Halo Mind',
+  'Prisjakt',
+  'A Collective',
+  'BLG Entertainment',
+].map((name) => ({ name, link: `${LABYRINT}#works` }))
 
 export const CONTACT = [
   { name: 'bouchardhenry@gmail.com', link: 'mailto:bouchardhenry@gmail.com' },
   { name: 'GitHub', link: 'https://github.com/bouchardhenry' },
   { name: 'LinkedIn', link: 'https://www.linkedin.com/in/henry-bouchard/' },
+  { name: 'See more on labyrintstudio.com', link: LABYRINT },
 ]

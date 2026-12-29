@@ -1,12 +1,12 @@
 import styles from './Portfolio.module.css'
 import { NAME, WORKS, CONTACT } from '../../data/portfolio'
 
-// One name. With an address it is a link. Without one it is dimmed: better than a link that does nothing.
+// One name, and where it leads.
 function Row({ name, link }) {
-  if (!link) return <li><span>{name}</span></li>
-  // Only web addresses open in a new tab. A mailto: link should not leave an empty tab behind.
-  const away = link.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}
-  return <li><a href={link} {...away}>{name}</a></li>
+  // Only web addresses open in a new tab: a mailto: link should not leave an empty tab behind.
+  // LABYRINT's tab has a name of its own, so the next project you click reuses it instead of opening one more.
+  const target = link.includes('labyrintstudio.com') ? 'labyrint' : link.startsWith('http') ? '_blank' : undefined
+  return <li><a href={link} target={target}>{name}</a></li>
 }
 
 // Both lists look the same, so they share one component. The heading is only for screen readers:
