@@ -1,7 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import '@fontsource/cardo/latin-400.css'
-import '@fontsource/cardo/latin-400-italic.css'
 import styles from './Canvas.module.css'
 import { ABOUT, CONTACT, LABYRINT } from '../../data/portfolio'
 import { useWorks } from '../../data/useWorks'
@@ -36,7 +34,7 @@ function Project({ work: { name, text, image, film } }) {
     <article className={styles.project}>
       {/* The way back, one step at a time. The last one is where you are, so it is the heading and not a link. */}
       <nav className={styles.crumbs} aria-label="Breadcrumb">
-        <Link to="/">Henry Bouchard</Link> / <Link to="#works">Works</Link> / <h2 aria-current="page">{name}</h2>
+        <Link to="/">Henry Bouchard</Link> / <Link to="#works">Works</Link> / <h2 aria-current="page" tabIndex={-1}>{name}</h2>
       </nav>
       {film
         // muted and playsInline: without them a phone doesn't let a film start by itself
@@ -72,6 +70,21 @@ export default function Canvas() {
     return () => removeEventListener('keydown', key)
   }, [navigate, up])
 
+  // The tab says where you are, and so does the history
+  const title = work?.name ?? { '#about': 'About', '#works': 'Works', '#contact': 'Contact' }[open]
+  useEffect(() => { document.title = title ? `${title} | Henry Bouchard` : 'Henry Bouchard' }, [title])
+
+  // The link you pressed disappears when a project opens, and the keyboard would start over from the top of the page.
+  // So we carry the focus along: to the name of the project, and on the way back to that same project in the list.
+  const middle = useRef(null)
+  const last = useRef(hash)                            // where we were. A ref remembers something without drawing the page again
+  useEffect(() => {
+    if (last.current === hash) return                  // the first time: nobody has pressed anything yet
+    const goal = work ? 'h2' : `a[href$="${last.current}"]`
+    if (work || (hash === '#works' && last.current.startsWith('#works/'))) middle.current.querySelector(goal)?.focus()
+    last.current = hash
+  }, [hash, work])
+
   // A word on a diagonal. The one that is open leads one step back.
   const corner = (to, place, words) => (
     <Link to={open === to ? up : to} className={`${styles.arm} ${styles[place]}`} aria-current={open === to || undefined}>{words}</Link>
@@ -87,7 +100,7 @@ export default function Canvas() {
         <p className={`${styles.arm} ${styles.bottomLeft}`}>NOT A FINGERPRINT</p>
         {corner('#contact', 'bottomRight', <i>Contact.</i>)}
       </nav>
-      <div className={styles.middle}>
+      <div ref={middle} className={styles.middle}>
         {part
           ? <section key={work?.slug ?? open} className={styles.part}>{part}</section>
           : <a className={styles.print} href={LABYRINT} target="labyrint" aria-label="LABYRINT, the studio"><img src="/canvas/labyrint.webp" alt="" width="560" height="560" /></a>}

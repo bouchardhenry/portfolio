@@ -1,5 +1,4 @@
 // The words on the front page. This is the only file you need to open to change them.
-// The long case study texts are still in projects.js.
 
 export const LABYRINT = 'https://www.labyrintstudio.com/'
 

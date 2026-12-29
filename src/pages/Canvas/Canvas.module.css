@@ -1,7 +1,4 @@
 .paper {
-  --paper: #f3f1f2;
-  --ink: #1b1819;
-
   /* THE LOCK. The middle of the X is always the middle of the screen, and two numbers decide the rest:
      --angle: how steep the arms are. --across: how far to the side their outer ends are.
      From those the length of an arm follows by itself: that is what the cosine does, in --reach. */
@@ -12,9 +9,6 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Cardo, 'Times New Roman', serif;
   font-size: clamp(16px, 2.3dvh, 24px);
   line-height: 1.35;
   word-spacing: 0.18em; /* airy, like hand-set type */
@@ -42,12 +36,6 @@
     --across: min(40vw, 86dvh);
     font-size: 14px;
   }
-}
-
-.paper a,
-.paper a:hover,
-.paper p {
-  color: inherit;
 }
 
 /* An arm starts in the middle of the screen. transform is read from right to left: push it out, then turn it. */
@@ -94,9 +82,9 @@
   transform: rotate(var(--angle)) translateX(var(--reach));
 }
 
-/* Something is open: its own word stays black, the others step back */
+/* Something is open: its own word stays black, the others step back. Not further than this: paler text is hard to read (WCAG asks for a contrast of 4.5) */
 .isOpen .arm:not([aria-current]) {
-  opacity: 0.4;
+  opacity: 0.64;
 }
 
 /* On a phone or a standing tablet there is no room for both the longest line and a list */
@@ -121,6 +109,7 @@
 }
 
 .print img {
+  display: block; /* an image is a letter to the browser, and gets air under it like text. A block doesn't */
   width: 100%;
   height: auto;
 }
@@ -190,12 +179,13 @@
 /* where you can go is grey, where you are is black. More air above and below, for a finger */
 .crumbs a {
   padding: 0.6em 0;
-  opacity: 0.6;
+  opacity: 0.64;
 }
 
 .crumbs h2 {
-  color: inherit;
-  font: italic 1em/1.35 Cardo, 'Times New Roman', serif;
+  font-size: 1em;
+  font-style: italic;
+  outline: 0; /* it gets the focus from us, and can't be pressed, so it needs no frame */
 }
 
 /* visibility, and not only opacity: then the keyboard and screen readers skip them too */
