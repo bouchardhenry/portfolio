@@ -145,13 +145,6 @@
   transition: opacity 0.2s;
 }
 
-/* NDA: small letters after the name */
-.part small {
-  margin-left: 0.5em;
-  font-size: 0.62em;
-  letter-spacing: 0.08em;
-}
-
 /* A project: the same layout for all of them. The frame always has the same size and stands in the middle of the screen, where the logo was.
    The breadcrumb and the text hang outside it (absolute), so a long text can't push the picture up. */
 .project {

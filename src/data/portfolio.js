@@ -20,15 +20,14 @@ export const WORKS = [
   'BLG Entertainment',
 ].map((name) => ({ name }))
 
-// A word after the name, for a project that can't be shown. With a note here it never opens, whatever LABYRINT sends.
-// Take the line away when the secret is out.
-export const NOTES = {
-  Fortnox: 'NDA',
-}
-
 // What this site adds by itself, for a project that LABYRINT has no text or picture for yet.
 // When it gets a page there, take it away here. film: plays without sound. image: the still that shows until it does.
 export const OWN = {
+  Fortnox: {
+    slug: 'fortnox',
+    text: 'Under a non-disclosure agreement for now.',
+    image: '/works/fortnox/nda.webp',
+  },
   'Fox in the Snow': {
     slug: 'fox-in-the-snow',
     text: 'A logo in motion: a fox walks through the snow and leaves the name behind.',

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import '@fontsource/cardo/latin-400.css'
 import '@fontsource/cardo/latin-400-italic.css'
 import styles from './Canvas.module.css'
-import { ABOUT, CONTACT, LABYRINT, NOTES } from '../../data/portfolio'
+import { ABOUT, CONTACT, LABYRINT } from '../../data/portfolio'
 import { useWorks } from '../../data/useWorks'
 
 // How to reach me: links that leave the page
@@ -22,14 +22,9 @@ function Contact() {
 function Works({ works }) {
   return (
     <ul>
-      {works.map(({ name, slug }) => {
-        const note = NOTES[name]
-        return (
-          <li key={name}>
-            {slug && !note ? <Link to={`#works/${slug}`}>{name}</Link> : <span>{name}{note && <small>{note}</small>}</span>}
-          </li>
-        )
-      })}
+      {works.map(({ name, slug }) => (
+        <li key={name}>{slug ? <Link to={`#works/${slug}`}>{name}</Link> : <span>{name}</span>}</li>
+      ))}
     </ul>
   )
 }
@@ -65,7 +60,7 @@ export default function Canvas() {
     '#works': <Works works={works} />,
     '#contact': <Contact />,
   }
-  const work = works.find(({ name, slug }) => slug && !NOTES[name] && hash === `#works/${slug}`)
+  const work = works.find(({ slug }) => slug && hash === `#works/${slug}`)
   // The old name of Works, and a project we don't have (or don't have yet): show the names
   const open = hash === '#digital-experience' || hash.startsWith('#works/') ? '#works' : hash
   const part = work ? <Project work={work} /> : parts[open]
