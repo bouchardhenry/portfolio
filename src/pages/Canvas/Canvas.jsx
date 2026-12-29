@@ -49,7 +49,7 @@ function Project({ work: { name, text, image, film } }) {
 // The address decides what is in the middle: nothing after it is the print,
 // #works is the names, and #works/newly is one of them. So Back works, and every part can be linked to.
 export default function Canvas() {
-  const works = useWorks()
+  const { works, waiting } = useWorks()
   const navigate = useNavigate()
   const { hash } = useLocation()
 
@@ -59,6 +59,8 @@ export default function Canvas() {
     '#contact': <Contact />,
   }
   const work = works.find(({ slug }) => slug && hash === `#works/${slug}`)
+  // The address asks for a project, but LABYRINT hasn't answered yet: an empty sheet, and not the names for a blink
+  const blank = waiting && !work && hash.startsWith('#works/')
   // The old name of Works, and a project we don't have (or don't have yet): show the names
   const open = hash === '#digital-experience' || hash.startsWith('#works/') ? '#works' : hash
   const part = work ? <Project work={work} /> : parts[open]
@@ -91,7 +93,7 @@ export default function Canvas() {
   )
 
   return (
-    <main className={`${styles.paper} ${part ? styles.isOpen : ''} ${work ? styles.hasProject : ''}`}>
+    <main className={`${styles.paper} ${part ? styles.isOpen : ''} ${work || blank ? styles.hasProject : ''}`}>
       <h1 className={styles.srOnly}>Henry Bouchard, designer and developer</h1>
       {/* With a project open the corners are hidden, and the breadcrumb leads the way instead */}
       <nav className={styles.corners}>
@@ -101,9 +103,9 @@ export default function Canvas() {
         {corner('#contact', 'bottomRight', <i>Contact.</i>)}
       </nav>
       <div ref={middle} className={styles.middle}>
-        {part
+        {!blank && (part
           ? <section key={work?.slug ?? open} className={styles.part}>{part}</section>
-          : <a className={styles.print} href={LABYRINT} target="labyrint" aria-label="LABYRINT, the studio"><img src="/canvas/labyrint.webp" alt="" width="560" height="560" /></a>}
+          : <a className={styles.print} href={LABYRINT} target="labyrint" aria-label="LABYRINT, the studio"><img src="/canvas/labyrint.webp" alt="" width="560" height="560" /></a>)}
       </div>
     </main>
   )

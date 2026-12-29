@@ -15,9 +15,12 @@ const withOwn = (work) => ({ ...work, ...OWN[work.name] })
 export function useWorks() {
   // Start with the list we already have, so the page is never empty while we wait
   const [works, setWorks] = useState(() => WORKS.map(withOwn))
+  // A fetch has three outcomes: waiting, success and failure. This is the first one: true until we know which of the others it was.
+  const [waiting, setWaiting] = useState(true)
 
   useEffect(() => {
     const stop = new AbortController()
+    const patience = setTimeout(() => setWaiting(false), 4000)      // a very slow answer: show what we have, and let it come later
     async function load() {
       try {
         const answer = await fetch(API, { signal: stop.signal })
@@ -29,10 +32,12 @@ export function useWorks() {
         // No answer? Then the list we started with stays, so the names are there, but nothing opens.
         if (error.name !== 'AbortError') console.warn('Showing the saved list of projects:', error.message)
       }
+      if (!stop.signal.aborted) setWaiting(false)
     }
     load()
-    return () => stop.abort()       // you left the page before the answer came: stop waiting for it
+    // You left the page before the answer came: stop waiting for it
+    return () => { stop.abort(); clearTimeout(patience) }
   }, [])
 
-  return works
+  return { works, waiting }
 }
