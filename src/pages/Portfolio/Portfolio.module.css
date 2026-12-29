@@ -1,0 +1,103 @@
+/* The same page as labyrintstudio.com/portfolio. If you change the look there, change it here too. */
+@font-face {
+  font-family: '42dot Sans';
+  font-weight: 300 800; /* a variable font: one file holds every weight in this range */
+  font-display: swap;
+  src: url('../../assets/fonts/42dot-sans.woff2') format('woff2');
+}
+
+/* One column, a little to the right of the middle, with the name on its side in the empty space.
+   The page has its own colours, so the variables in index.css don't affect it. */
+.page {
+  --ink: #000;
+  --paper: #fff;
+  --grey: #8a8a8a;
+  --row: 1.3em;
+  /* distance to the edge of the screen: 24px, or more where a phone has a notch */
+  --top: max(24px, env(safe-area-inset-top));
+  --right: max(24px, env(safe-area-inset-right));
+  --bottom: max(24px, env(safe-area-inset-bottom));
+  /* where the words begin */
+  --column: max(76px, min(41vw, 100vw - 504px));
+
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  padding: var(--top) var(--right) 72px var(--column);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: '42dot Sans', sans-serif;
+  font-size: clamp(18px, 10px + 0.7vw, 25px); /* grows with the screen, between 18 and 25px */
+  font-weight: 400;
+  line-height: var(--row);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+.page section {
+  max-width: 480px;
+  margin-bottom: var(--row);
+}
+
+.page li > * {
+  display: block;
+  width: fit-content; /* only the word itself is clickable, not the whole row */
+  transition: opacity 0.2s;
+}
+
+/* :hover is named too, because index.css turns every hovered link red */
+.page a,
+.page a:hover {
+  color: var(--paper);
+}
+
+.page li > span {
+  color: var(--grey);
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+/* Point at one name, and the others step back. Only for a real mouse: a finger can't hover. */
+@media (hover: hover) {
+  .page ul:has(a:hover) li > :not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+/* Taller rows for a finger */
+@media (pointer: coarse) {
+  .page li > * {
+    padding: 8px 0;
+  }
+}
+
+/* The name on its side. Its base stands on the edge of the column. */
+.page .spine {
+  position: fixed;
+  left: var(--column);
+  bottom: var(--bottom);
+  translate: -100%;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: var(--paper);
+  font-size: min(1.9em, 10dvh); /* smaller on a phone lying down, so the whole name fits */
+  line-height: 0.74;
+}
+
+@media (max-width: 700px) {
+  .page .spine {
+    left: calc(var(--column) - 12px);
+  }
+}
+
+/* Hidden on the screen, but still read out by screen readers */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
