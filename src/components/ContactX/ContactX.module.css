@@ -1,0 +1,107 @@
+/* On a small screen the X stands under the list, as wide as the column. container-type lets the X measure this box (cqw, below). */
+.box {
+  container-type: inline-size;
+  margin-top: 2.6em;
+}
+
+/* A square, 23 times as wide as the letters are tall. So the X keeps its shape in every size:
+   change the size of the letters and everything follows, because all other measures here are in em. */
+.x {
+  position: relative;
+  width: 23em;
+  height: 23em;
+  font-size: min(18px, 100cqw / 23); /* cqw = 1% of the box's width */
+  display: grid;
+  place-items: center; /* the logo, in the middle */
+}
+
+/* Every arm starts in the middle of the X, is turned 45 degrees, and is then pushed out along its own diagonal.
+   transform is read from right to left: first push, then turn. All four are pushed equally far (--out), so their outer ends form a square. */
+.arm {
+  --out: 15.6em;
+
+  position: absolute;
+  top: 50%;
+  margin-top: -0.65em; /* half a line, so the diagonal runs through the middle of the letters */
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+/* These two are held at their first letter... */
+.topLeft,
+.bottomLeft {
+  left: 50%;
+  transform-origin: left center;
+}
+
+/* ...and these two at their last */
+.topRight,
+.bottomRight {
+  right: 50%;
+  transform-origin: right center;
+}
+
+.topLeft {
+  transform: rotate(45deg) translateX(calc(-1 * var(--out)));
+}
+
+.topRight {
+  transform: rotate(-45deg) translateX(var(--out));
+}
+
+.bottomLeft {
+  transform: rotate(-45deg) translateX(calc(-1 * var(--out)));
+}
+
+.bottomRight {
+  display: flex;
+  gap: 1.3em;
+  transform: rotate(45deg) translateX(var(--out));
+}
+
+/* Invisible air around each link, so a finger can hit it */
+.x a.arm::after,
+.bottomRight a::after {
+  content: '';
+  position: absolute;
+  inset: -0.8em -0.4em;
+}
+
+.bottomRight a {
+  position: relative;
+  transition: opacity 0.2s;
+}
+
+/* Point at one, and the others step back, like in the list */
+@media (hover: hover) {
+  .x:has(> a.arm:hover) > .arm:not(:hover),
+  .x:has(.bottomRight a:hover) > .arm:not(.bottomRight),
+  .bottomRight:has(a:hover) a:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+/* A large screen: the X stands in the empty space at the bottom right, and the letters are as large as in the list */
+@media (min-width: 1100px) and (min-height: 560px) {
+  .box {
+    container-type: normal;
+    position: fixed;
+    right: max(24px, env(safe-area-inset-right));
+    bottom: max(24px, env(safe-area-inset-bottom));
+    margin: 0;
+  }
+
+  .x {
+    font-size: min(1em, 3.6dvh);
+  }
+}
+
+/* Hidden on the screen, but still read out by screen readers */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

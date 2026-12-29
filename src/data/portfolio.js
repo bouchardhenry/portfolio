@@ -22,9 +22,13 @@ export const WORKS = [
   { name: 'BLG Entertainment', slug: 'blg-entertainment' },
 ].map(({ name, slug, link }) => ({ name, link: slug ? `${LABYRINT}portfolio/${slug}` : link }))
 
-export const CONTACT = [
-  { name: 'bouchardhenry@gmail.com', link: 'mailto:bouchardhenry@gmail.com' },
-  { name: 'GitHub', link: 'https://github.com/bouchardhenry' },
-  { name: 'LinkedIn', link: 'https://www.linkedin.com/in/henry-bouchard/' },
-  { name: 'See more on labyrintstudio.com', link: LABYRINT },
-]
+// The four arms of the X: components/ContactX
+export const CONTACT = {
+  email: 'bouchardhenry@gmail.com',
+  phone: '+46 70 357 76 57',
+  line: 'NOT A FINGERPRINT',
+  links: [
+    { name: 'GitHub', link: 'https://github.com/bouchardhenry' },
+    { name: 'LinkedIn', link: 'https://www.linkedin.com/in/henry-bouchard/' },
+  ],
+}
