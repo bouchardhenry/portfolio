@@ -1,32 +1,19 @@
 .page {
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-content: center;
+  gap: 0.6em;
+  min-height: 100dvh;
+  text-align: center;
+  font-size: clamp(16px, 2.3dvh, 24px);
+  word-spacing: 0.18em;
 }
 
-.inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
+.page h1 {
+  font-size: 1em;
 }
 
-.code {
-  font-family: var(--font-primary);
-  font-size: clamp(6rem, 15vw, 12rem);
-  font-weight: 400;
-  line-height: 1;
-  color: var(--color-text);
-}
-
-.message {
-  font-size: var(--font-size-base);
-  color: var(--color-text-muted);
-}
-
-.link {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-base);
-  color: var(--color-text);
-  transition: opacity var(--transition);
+.page a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }

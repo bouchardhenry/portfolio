@@ -1,14 +1,13 @@
-import { Link } from "react-router-dom";
-import styles from "./NotFound.module.css";
+import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import styles from './NotFound.module.css'
 
 export default function NotFound() {
+  useEffect(() => { document.title = 'Not a page | Henry Bouchard' }, [])
   return (
-    <div className={styles.page}>
-      <div className={styles.inner}>
-        <span className={styles.code}>404</span>
-        <code className={styles.message}>This page doesn't exist.</code>
-        <Link to="/" className={styles.link}>Back to home</Link>
-      </div>
-    </div>
-  );
+    <main className={styles.page}>
+      <h1>NOT A PAGE</h1>
+      <Link to="/"><i>Back to Henry Bouchard.</i></Link>
+    </main>
+  )
 }
