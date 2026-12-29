@@ -1,0 +1,192 @@
+.paper {
+  --paper: #f3f1f2;
+  --ink: #1b1819;
+
+  /* THE LOCK. The middle of the X is always the middle of the screen, and two numbers decide the rest:
+     --angle: how steep the arms are. --across: how far to the side their outer ends are.
+     From those the length of an arm follows by itself: that is what the cosine does, in --reach. */
+  --angle: 45deg;
+  --across: min(38vw, 38dvh);
+  --reach: calc(var(--across) / cos(var(--angle)));
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Cardo, 'Times New Roman', serif;
+  font-size: clamp(16px, 2.3dvh, 24px);
+  line-height: 1.35;
+  word-spacing: 0.18em; /* airy, like hand-set type */
+}
+
+/* A screen that stands up: the arms get steeper, so the X follows the shape of the sheet instead of shrinking */
+@media (max-aspect-ratio: 9/10) {
+  .paper {
+    --angle: 52deg;
+    --across: min(36vw, 28dvh);
+  }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .paper {
+    --angle: 60deg;
+    --across: min(41vw, 23dvh);
+  }
+}
+
+/* A phone lying down: hardly any height, so the arms lie down too */
+@media (max-height: 480px) and (min-aspect-ratio: 4/3) {
+  .paper {
+    --angle: 25deg;
+    --across: min(40vw, 86dvh);
+    font-size: 14px;
+  }
+}
+
+.paper a,
+.paper a:hover,
+.paper p {
+  color: inherit;
+}
+
+/* An arm starts in the middle of the screen. transform is read from right to left: push it out, then turn it. */
+.arm {
+  position: absolute;
+  top: 50%;
+  margin-top: -0.675em; /* half a line, so the diagonal runs through the letters */
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.arm::after {
+  content: ''; /* invisible air, so a finger can hit it */
+  position: absolute;
+  inset: -0.7em -0.8em;
+}
+
+/* the left ones are held at their first letter, the right ones at their last: so the outer ends form a perfect frame */
+.topLeft,
+.bottomLeft {
+  left: 50%;
+  transform-origin: left center;
+}
+
+.topRight,
+.bottomRight {
+  right: 50%;
+  transform-origin: right center;
+}
+
+.topLeft {
+  transform: rotate(var(--angle)) translateX(calc(-1 * var(--reach)));
+}
+
+.topRight {
+  transform: rotate(calc(-1 * var(--angle))) translateX(var(--reach));
+}
+
+.bottomLeft {
+  transform: rotate(calc(-1 * var(--angle))) translateX(calc(-1 * var(--reach)));
+}
+
+.bottomRight {
+  transform: rotate(var(--angle)) translateX(var(--reach));
+}
+
+/* Something is open: its own word stays black, the others step back */
+.isOpen .arm:not([aria-current]) {
+  opacity: 0.4;
+}
+
+/* On a phone or a standing tablet there is no room for both the longest line and a list */
+@media (max-aspect-ratio: 9/10) {
+  .isOpen .bottomLeft.arm {
+    opacity: 0;
+  }
+}
+
+.middle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.print {
+  display: block;
+  width: calc(var(--across) * 0.44);
+  min-width: 84px;
+  animation: press 1.1s 0.2s ease-out backwards;
+}
+
+.print img {
+  width: 100%;
+  height: auto;
+  transition: rotate 0.6s ease;
+}
+
+.part {
+  text-align: center;
+  animation: press 0.5s ease-out backwards;
+}
+
+.part p {
+  width: min(19em, 52vw);
+}
+
+.part p + p {
+  margin-top: 0.7em;
+}
+
+.part a {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  transition: opacity 0.2s;
+}
+
+/* like ink that sinks into the paper */
+@keyframes press {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+@media (hover: hover) {
+  .arm:is(a):hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .print:hover img {
+    rotate: -8deg;
+  }
+
+  .part ul:has(a:hover) a:not(:hover) {
+    opacity: 0.35;
+  }
+}
+
+.paper a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print,
+  .part {
+    animation: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
