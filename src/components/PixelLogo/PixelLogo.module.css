@@ -1,6 +1,6 @@
 /* The only colour on the page. Change it here. */
 .link {
-  --colour: #3d6bff;
+  --colour: #b9a2ff;
 
   position: fixed;
   right: max(24px, env(safe-area-inset-right));

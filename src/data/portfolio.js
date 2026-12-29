@@ -3,24 +3,24 @@
 
 export const NAME = 'HENRY BOUCHARD'
 
-// The studio. Everything after # is a place inside the page: LABYRINT reads it and opens Works by itself.
 export const LABYRINT = 'https://www.labyrintstudio.com/'
 
-// The most recent first. Every project leads to Works on LABYRINT, so here it is enough to write the name.
-// The font has no É, so names are written without it.
+// The most recent first. The font has no É, so names are written without it.
+// slug: the last part of the project's address on LABYRINT, labyrintstudio.com/portfolio/slug. It has to be the same as in content.js there.
+// link: for a project that has no page on LABYRINT yet. Then the name leads straight to the real site.
 export const WORKS = [
-  'Fortnox',
-  'Fox in the Snow',
-  'Sveavaccin',
-  'Sole Search',
-  'Newly',
-  'Pokedex Explorer',
-  'Madreema',
-  'Halo Mind',
-  'Prisjakt',
-  'A Collective',
-  'BLG Entertainment',
-].map((name) => ({ name, link: `${LABYRINT}#works` }))
+  { name: 'Fortnox', link: 'https://www.fortnox.se' },
+  { name: 'Fox in the Snow', link: 'https://foxinthesnow.se' },
+  { name: 'Sveavaccin', slug: 'sveavaccin' },
+  { name: 'Sole Search', slug: 'sole-search' },
+  { name: 'Newly', slug: 'newly' },
+  { name: 'Pokedex Explorer', slug: 'pokedex-explorer' },
+  { name: 'Madreema', slug: 'madreema' },
+  { name: 'Halo Mind', slug: 'halo-mind' },
+  { name: 'Prisjakt', slug: 'prisjakt' },
+  { name: 'A Collective', slug: 'a-collective' },
+  { name: 'BLG Entertainment', slug: 'blg-entertainment' },
+].map(({ name, slug, link }) => ({ name, link: slug ? `${LABYRINT}portfolio/${slug}` : link }))
 
 export const CONTACT = [
   { name: 'bouchardhenry@gmail.com', link: 'mailto:bouchardhenry@gmail.com' },
