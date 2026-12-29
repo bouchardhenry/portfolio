@@ -3,24 +3,58 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import '@fontsource/cardo/latin-400.css'
 import '@fontsource/cardo/latin-400-italic.css'
 import styles from './Canvas.module.css'
-import { ABOUT, CONTACT, LABYRINT } from '../../data/portfolio'
+import { ABOUT, CONTACT, LABYRINT, NOTES } from '../../data/portfolio'
 import { useWorks } from '../../data/useWorks'
 
-function List({ rows }) {
+// How to reach me: links that leave the page
+function Contact() {
   return (
     <ul>
-      {rows.map(({ name, link }) => {
+      {CONTACT.map(({ name, link }) => {
         const web = link.startsWith('http')            // mailto: and tel: open an app, not a tab
-        // opener: LABYRINT gets to know which site opened it, so its cross can close the tab and you are back here
-        const rel = link.startsWith(LABYRINT) ? 'opener' : 'noopener'
-        return <li key={name}><a href={link} target={web ? '_blank' : undefined} rel={web ? rel : undefined}>{name}</a></li>
+        return <li key={name}><a href={link} target={web ? '_blank' : undefined} rel={web ? 'noopener' : undefined}>{name}</a></li>
       })}
     </ul>
   )
 }
 
+// The names. One with something to show opens it here on the paper, the others are only names.
+function Works({ works }) {
+  return (
+    <ul>
+      {works.map(({ name, slug }) => {
+        const note = NOTES[name]
+        return (
+          <li key={name}>
+            {slug && !note ? <Link to={`#works/${slug}`}>{name}</Link> : <span>{name}{note && <small>{note}</small>}</span>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+// One project: where you are, its picture or film, and a few words. It comes from LABYRINT, and nothing leads away from here.
+function Project({ work: { name, text, image, film } }) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches      // asked for less motion: then the still stays
+  return (
+    <article className={styles.project}>
+      {/* The way back, one step at a time. The last one is where you are, so it is the heading and not a link. */}
+      <nav className={styles.crumbs} aria-label="Breadcrumb">
+        <Link to="/">Henry Bouchard</Link> / <Link to="#works">Works</Link> / <h2 aria-current="page">{name}</h2>
+      </nav>
+      {film
+        // muted and playsInline: without them a phone doesn't let a film start by itself
+        ? <video className={styles.picture} src={film} poster={image} autoPlay={!calm} muted loop playsInline aria-label={`${name}, a film of the work`} />
+        : <img className={styles.picture} src={image} alt={`${name}, a picture of the work`} />}
+      <p>{text}</p>
+    </article>
+  )
+}
+
 // One sheet of paper: four short lines on the diagonals, and one thing in the middle.
-// The address decides what is in the middle: nothing after it is the print, #works is the works. So Back works, and every part can be linked to.
+// The address decides what is in the middle: nothing after it is the print,
+// #works is the names, and #works/newly is one of them. So Back works, and every part can be linked to.
 export default function Canvas() {
   const works = useWorks()
   const navigate = useNavigate()
@@ -28,27 +62,31 @@ export default function Canvas() {
 
   const parts = {
     '#about': <>{ABOUT.map((text) => <p key={text}>{text}</p>)}</>,
-    '#works': <List rows={works} />,
-    '#contact': <List rows={CONTACT} />,
+    '#works': <Works works={works} />,
+    '#contact': <Contact />,
   }
-  const open = hash === '#digital-experience' ? '#works' : hash      // the old name, for links that are already out there
-  const part = parts[open]
+  const work = works.find(({ name, slug }) => slug && !NOTES[name] && hash === `#works/${slug}`)
+  // The old name of Works, and a project we don't have (or don't have yet): show the names
+  const open = hash === '#digital-experience' || hash.startsWith('#works/') ? '#works' : hash
+  const part = work ? <Project work={work} /> : parts[open]
+  const up = work ? '#works' : '/'                     // one step back: from a project to the names, from the names to the print
 
   useEffect(() => {
-    const key = (e) => { if (e.key === 'Escape') navigate('/') }
+    const key = (e) => { if (e.key === 'Escape') navigate(up) }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
-  }, [navigate])
+  }, [navigate, up])
 
-  // A word on a diagonal. The one that is open leads back to the print.
+  // A word on a diagonal. The one that is open leads one step back.
   const corner = (to, place, words) => (
-    <Link to={open === to ? '/' : to} className={`${styles.arm} ${styles[place]}`} aria-current={open === to || undefined}>{words}</Link>
+    <Link to={open === to ? up : to} className={`${styles.arm} ${styles[place]}`} aria-current={open === to || undefined}>{words}</Link>
   )
 
   return (
-    <main className={`${styles.paper} ${part ? styles.isOpen : ''}`}>
+    <main className={`${styles.paper} ${part ? styles.isOpen : ''} ${work ? styles.hasProject : ''}`}>
       <h1 className={styles.srOnly}>Henry Bouchard, designer and developer</h1>
-      <nav>
+      {/* With a project open the corners are hidden, and the breadcrumb leads the way instead */}
+      <nav className={styles.corners}>
         {corner('#about', 'topLeft', <i>Henry Bouchard,</i>)}
         {corner('#works', 'topRight', 'Works')}
         <p className={`${styles.arm} ${styles.bottomLeft}`}>NOT A FINGERPRINT</p>
@@ -56,7 +94,7 @@ export default function Canvas() {
       </nav>
       <div className={styles.middle}>
         {part
-          ? <section key={open} className={styles.part}>{part}</section>
+          ? <section key={work?.slug ?? open} className={styles.part}>{part}</section>
           : <a className={styles.print} href={LABYRINT} target="labyrint" aria-label="LABYRINT, the studio"><img src="/canvas/labyrint.webp" alt="" width="560" height="560" /></a>}
       </div>
     </main>

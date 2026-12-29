@@ -138,11 +138,61 @@
   margin-top: 0.7em;
 }
 
-.part a {
+.part li > * {
   display: block;
   width: fit-content;
   margin: 0 auto;
   transition: opacity 0.2s;
+}
+
+/* NDA: small letters after the name */
+.part small {
+  margin-left: 0.5em;
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+}
+
+/* A project. The box for the picture always has the same height, so nothing jumps when the picture arrives,
+   and object-fit lets a picture of any shape stand whole inside it */
+.picture {
+  display: block;
+  width: min(88vw, calc(var(--across) * 2.2));
+  height: min(calc(var(--across) * 1.35), 52dvh);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.project p {
+  width: min(27em, 82vw);
+  margin: 1em auto 0;
+  font-size: 0.86em;
+}
+
+.crumbs {
+  margin-bottom: 1em;
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+
+.crumbs a,
+.crumbs h2 {
+  display: inline;
+}
+
+/* where you can go is grey, where you are is black. More air above and below, for a finger */
+.crumbs a {
+  padding: 0.6em 0;
+  opacity: 0.6;
+}
+
+.crumbs h2 {
+  color: inherit;
+  font: italic 1em/1.35 Cardo, 'Times New Roman', serif;
+}
+
+/* visibility, and not only opacity: then the keyboard and screen readers skip them too */
+.hasProject .corners {
+  visibility: hidden;
 }
 
 /* like ink that sinks into the paper */
@@ -154,6 +204,10 @@
 }
 
 @media (hover: hover) {
+  .crumbs a:hover {
+    opacity: 1;
+  }
+
   .arm:is(a):hover {
     opacity: 1;
     text-decoration: underline;

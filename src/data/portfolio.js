@@ -3,24 +3,39 @@
 
 export const LABYRINT = 'https://www.labyrintstudio.com/'
 
-// The projects come from LABYRINT (see useWorks.js), so to add or change one, do it there.
-// This list is the reserve: it shows until LABYRINT has answered, and stays if it doesn't.
+// The projects come from LABYRINT with their text and picture (see useWorks.js), so to add or change one, do it there.
+// This list is the reserve: only the names. It shows until LABYRINT has answered, and stays if it doesn't.
 // The most recent first. The font has no É, so names are written without it.
-// slug: the last part of the project's address on LABYRINT, labyrintstudio.com/portfolio/slug. It has to be the same as in content.js there.
-// link: for a project that has no page on LABYRINT yet. Then the name leads straight to the real site.
 export const WORKS = [
-  { name: 'Fortnox', link: 'https://www.fortnox.se' },
-  { name: 'Fox in the Snow', link: 'https://foxinthesnow.se' },
-  { name: 'Sveavaccin', slug: 'sveavaccin' },
-  { name: 'Sole Search', slug: 'sole-search' },
-  { name: 'Newly', slug: 'newly' },
-  { name: 'Pokedex Explorer', slug: 'pokedex-explorer' },
-  { name: 'Madreema', slug: 'madreema' },
-  { name: 'Halo Mind', slug: 'halo-mind' },
-  { name: 'Prisjakt', slug: 'prisjakt' },
-  { name: 'A Collective', slug: 'a-collective' },
-  { name: 'BLG Entertainment', slug: 'blg-entertainment' },
-].map(({ name, slug, link }) => ({ name, link: slug ? `${LABYRINT}portfolio/${slug}` : link }))
+  'Fortnox',
+  'Fox in the Snow',
+  'Sveavaccin',
+  'Sole Search',
+  'Newly',
+  'Pokedex Explorer',
+  'Madreema',
+  'Halo Mind',
+  'Prisjakt',
+  'A Collective',
+  'BLG Entertainment',
+].map((name) => ({ name }))
+
+// A word after the name, for a project that can't be shown. With a note here it never opens, whatever LABYRINT sends.
+// Take the line away when the secret is out.
+export const NOTES = {
+  Fortnox: 'NDA',
+}
+
+// What this site adds by itself, for a project that LABYRINT has no text or picture for yet.
+// When it gets a page there, take it away here. film: plays without sound. image: the still that shows until it does.
+export const OWN = {
+  'Fox in the Snow': {
+    slug: 'fox-in-the-snow',
+    text: 'A logo in motion: a fox walks through the snow and leaves the name behind.',
+    film: '/works/fox-in-the-snow/film.mp4',
+    image: '/works/fox-in-the-snow/film.webp',
+  },
+}
 
 // About, one line per paragraph
 export const ABOUT = [
