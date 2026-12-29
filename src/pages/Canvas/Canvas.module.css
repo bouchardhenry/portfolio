@@ -123,7 +123,6 @@
 .print img {
   width: 100%;
   height: auto;
-  transition: rotate 0.6s ease;
 }
 
 .part {
@@ -160,10 +159,6 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-  }
-
-  .print:hover img {
-    rotate: -8deg;
   }
 
   .part ul:has(a:hover) a:not(:hover) {
