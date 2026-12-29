@@ -22,7 +22,7 @@
   position: fixed;
   inset: 0;
   overflow: auto;
-  padding: var(--top) var(--right) 72px var(--column);
+  padding: var(--top) var(--right) 112px var(--column);
   background: var(--ink);
   color: var(--paper);
   font-family: '42dot Sans', sans-serif;

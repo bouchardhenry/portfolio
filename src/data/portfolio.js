@@ -4,7 +4,7 @@
 export const NAME = 'HENRY BOUCHARD'
 
 // The studio. Everything after # is a place inside the page: LABYRINT reads it and opens Works by itself.
-const LABYRINT = 'https://www.labyrintstudio.com/'
+export const LABYRINT = 'https://www.labyrintstudio.com/'
 
 // The most recent first. Every project leads to Works on LABYRINT, so here it is enough to write the name.
 // The font has no É, so names are written without it.

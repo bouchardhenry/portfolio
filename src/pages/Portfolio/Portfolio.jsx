@@ -1,5 +1,6 @@
 import styles from './Portfolio.module.css'
-import { NAME, WORKS, CONTACT } from '../../data/portfolio'
+import PixelLogo from '../../components/PixelLogo/PixelLogo'
+import { NAME, WORKS, CONTACT, LABYRINT } from '../../data/portfolio'
 
 // One name, and where it leads.
 function Row({ name, link }) {
@@ -27,6 +28,7 @@ export default function Portfolio() {
       {/* The ids are kept from the old site, so links like /#contact still lead to the right place */}
       <List id="digital-experience" title="Works" rows={WORKS} />
       <List id="contact" title="Contact" rows={CONTACT} />
+      <PixelLogo href={LABYRINT} />
     </main>
   )
 }
