@@ -57,7 +57,7 @@ export default function Canvas() {
       <div className={styles.middle}>
         {part
           ? <section key={open} className={styles.part}>{part}</section>
-          : <a className={styles.print} href={LABYRINT} target="labyrint" aria-label="LABYRINT, the studio"><img src="/canvas/thumb.webp" alt="" width="480" height="480" /></a>}
+          : <a className={styles.print} href={LABYRINT} target="labyrint" aria-label="LABYRINT, the studio"><img src="/canvas/labyrint.webp" alt="" width="560" height="560" /></a>}
       </div>
     </main>
   )
