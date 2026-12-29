@@ -1,6 +1,6 @@
-/* The only colour on the page. It is the red of the first, hand-drawn labyrinth logo. */
+/* The only colour on the page. Change it here. */
 .link {
-  --colour: #c34446;
+  --colour: #3d6bff;
 
   position: fixed;
   right: max(24px, env(safe-area-inset-right));
