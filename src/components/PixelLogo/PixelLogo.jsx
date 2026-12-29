@@ -26,7 +26,7 @@ const PIXELS = DRAWING.flatMap((row, y) =>
 )
 
 export default function PixelLogo({ href }) {
-  // The same tab name as the project links, so only one LABYRINT tab is ever open
+  // The tab has a name, so a second click on the logo goes to the same tab instead of opening one more
   return (
     <a className={styles.link} href={href} target="labyrint" aria-label="Enter LABYRINT">
       {/* crispEdges: no soft edges, a pixel should be a hard square */}

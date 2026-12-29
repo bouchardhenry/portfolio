@@ -5,6 +5,8 @@ export const NAME = 'HENRY BOUCHARD'
 
 export const LABYRINT = 'https://www.labyrintstudio.com/'
 
+// The projects come from LABYRINT (see useWorks.js), so to add or change one, do it there.
+// This list is the reserve: it shows until LABYRINT has answered, and stays if it doesn't.
 // The most recent first. The font has no É, so names are written without it.
 // slug: the last part of the project's address on LABYRINT, labyrintstudio.com/portfolio/slug. It has to be the same as in content.js there.
 // link: for a project that has no page on LABYRINT yet. Then the name leads straight to the real site.
