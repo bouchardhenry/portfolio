@@ -56,8 +56,8 @@ export default function Canvas() {
   const parts = {
     '#about': (
       <>
-        <img className={styles.portrait} src="/canvas/henry-bouchard.webp" alt="Henry Bouchard, half in the light and half in the shadow" width="480" height="480" />
         {ABOUT.map((text) => <p key={text}>{text}</p>)}
+        <img className={styles.portrait} src="/canvas/henry-bouchard.webp" alt="Henry Bouchard, half in the light and half in the shadow" width="480" height="480" />
       </>
     ),
     '#works': <Works works={works} />,
