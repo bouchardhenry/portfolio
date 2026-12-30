@@ -54,9 +54,16 @@ export default function Canvas() {
   const { hash } = useLocation()
 
   const parts = {
-    '#about': <>{ABOUT.map((text) => <p key={text}>{text}</p>)}</>,
+    '#about': (
+      <>
+        <img className={styles.portrait} src="/canvas/henry-bouchard.webp" alt="Henry Bouchard, half in the light and half in the shadow" width="480" height="480" />
+        {ABOUT.map((text) => <p key={text}>{text}</p>)}
+      </>
+    ),
     '#works': <Works works={works} />,
     '#contact': <Contact />,
+    // The same labyrinth, printed like a thumb. The words say it isn't one.
+    '#fingerprint': <img className={styles.print} src="/canvas/thumb.webp" alt="A labyrinth that looks like a fingerprint" width="480" height="480" />,
   }
   const work = works.find(({ slug }) => slug && hash === `#works/${slug}`)
   // The address asks for a project, but LABYRINT hasn't answered yet: an empty sheet, and not the names for a blink
@@ -73,7 +80,7 @@ export default function Canvas() {
   }, [navigate, up])
 
   // The tab says where you are, and so does the history
-  const title = work?.name ?? { '#about': 'About', '#works': 'Works', '#contact': 'Contact' }[open]
+  const title = work?.name ?? { '#about': 'About', '#works': 'Works', '#contact': 'Contact', '#fingerprint': 'Not a fingerprint' }[open]
   useEffect(() => { document.title = title ? `${title} | Henry Bouchard` : 'Henry Bouchard' }, [title])
 
   // The link you pressed disappears when a project opens, and the keyboard would start over from the top of the page.
@@ -99,7 +106,7 @@ export default function Canvas() {
       <nav className={styles.corners}>
         {corner('#about', 'topLeft', <i>Henry Bouchard,</i>)}
         {corner('#works', 'topRight', 'Works')}
-        <p className={`${styles.arm} ${styles.bottomLeft}`}>NOT A FINGERPRINT</p>
+        {corner('#fingerprint', 'bottomLeft', 'NOT A FINGERPRINT')}
         {corner('#contact', 'bottomRight', <i>Contact.</i>)}
       </nav>
       <div ref={middle} className={styles.middle}>

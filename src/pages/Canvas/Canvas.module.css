@@ -89,8 +89,8 @@
 
 /* On a phone or a standing tablet there is no room for both the longest line and a list */
 @media (max-aspect-ratio: 9/10) {
-  .isOpen .bottomLeft.arm {
-    opacity: 0;
+  .isOpen .bottomLeft.arm:not([aria-current]) {
+    visibility: hidden; /* and not only opacity: it is a link now, and one you can't see shouldn't be possible to press */
   }
 }
 
@@ -104,6 +104,7 @@
 .print {
   display: block;
   width: calc(var(--across) * 0.44);
+  height: auto;
   min-width: 84px;
   animation: press 1.1s 0.2s ease-out backwards;
 }
@@ -119,8 +120,18 @@
   animation: press 0.5s ease-out backwards;
 }
 
+/* me, as small as the logo */
+.portrait {
+  display: block;
+  width: calc(var(--across) * 0.4);
+  height: auto;
+  min-width: 84px;
+  margin: 0 auto 1em;
+}
+
 .part p {
   width: min(19em, 52vw);
+  text-wrap: balance;
 }
 
 .part p + p {
