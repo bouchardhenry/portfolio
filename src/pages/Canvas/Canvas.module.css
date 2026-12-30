@@ -224,6 +224,11 @@
     text-underline-offset: 0.25em;
   }
 
+  /* An easter egg: no line that gives it away */
+  .bottomLeft.arm:hover {
+    text-decoration: none;
+  }
+
   .part ul:has(a:hover) a:not(:hover) {
     opacity: 0.35;
   }
