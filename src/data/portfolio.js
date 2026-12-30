@@ -4,7 +4,7 @@ export const LABYRINT = 'https://www.labyrintstudio.com/'
 
 // The projects come from LABYRINT with their text and picture (see useWorks.js), so to add or change one, do it there.
 // This list is the reserve: only the names. It shows until LABYRINT has answered, and stays if it doesn't.
-// The most recent first. The font has no É, so names are written without it.
+// The most recent first. Spelled as on LABYRINT, whose font has no É.
 export const WORKS = [
   'Fortnox',
   'Fox in the Snow',
@@ -21,17 +21,20 @@ export const WORKS = [
 
 // What this site adds by itself, for a project that LABYRINT has no text or picture for yet.
 // When it gets a page there, take it away here. film: plays without sound. image: the still that shows until it does.
+// seen: what is in the picture, for those who can't see it.
 export const OWN = {
   Fortnox: {
     slug: 'fortnox',
     text: 'Under a non-disclosure agreement for now.',
     image: '/works/fortnox/nda.webp',
+    seen: 'The letters NDA in white on a plate of black ink',
   },
   'Fox in the Snow': {
     slug: 'fox-in-the-snow',
     text: 'A logo in motion: a fox walks through the snow and leaves the name behind.',
     film: '/works/fox-in-the-snow/film.mp4',
     image: '/works/fox-in-the-snow/film.webp',
+    seen: 'A fox walks through falling snow in the dark, and its trail turns into the name Fox in the Snow',
   },
 }
 

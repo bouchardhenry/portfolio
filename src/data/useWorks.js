@@ -7,7 +7,8 @@ const API = import.meta.env.VITE_WORKS_API ?? 'https://www.labyrintstudio.com/ap
 
 // Only what the page shows. slug is the last part of the project's address on LABYRINT, and here it becomes #works/slug.
 // A project without a picture has nothing to show yet, so it gets no slug and is only a name.
-const toWork = ({ name, text, image, url }) => ({ name, text, image, slug: image ? url.split('/').pop() : undefined })
+// Data from outside can always lack something, so we check before we use it: one broken project should not take the others with it.
+const toWork = ({ name, text, image, seen, url }) => ({ name, text, image, seen, slug: image && url ? url.split('/').pop() : undefined })
 
 // ... opens an object and pours it out. The last one wins, so what this site adds goes on top.
 const withOwn = (work) => ({ ...work, ...OWN[work.name] })
@@ -27,7 +28,8 @@ export function useWorks() {
         // fetch only fails by itself when nobody answers. An error page counts as an answer, so we have to check.
         if (!answer.ok) throw new Error(`LABYRINT answered ${answer.status}`)
         const projects = await answer.json()
-        if (projects.length) setWorks(projects.map(toWork).map(withOwn))
+        const named = projects.filter((project) => project?.name)
+        if (named.length) setWorks(named.map(toWork).map(withOwn))
       } catch (error) {
         // No answer? Then the list we started with stays, so the names are there, but nothing opens.
         if (error.name !== 'AbortError') console.warn('Showing the saved list of projects:', error.message)

@@ -138,6 +138,13 @@
   margin-top: 0.7em;
 }
 
+/* More names than the screen has room for: then the list scrolls. The padding leaves room for the frame around a focused name. */
+.part ul {
+  max-height: 96dvh;
+  padding: 6px;
+  overflow-y: auto;
+}
+
 .part li > * {
   display: block;
   width: fit-content;
@@ -159,6 +166,29 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center top;
+}
+
+/* A button without the looks of one */
+.film {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  word-spacing: inherit;
+  cursor: pointer;
+}
+
+.film span {
+  position: absolute;
+  right: 0.9em;
+  bottom: 0.6em;
+  font-size: 0.72em;
+  font-style: italic;
+  opacity: 0.75;
 }
 
 .project p {
@@ -234,7 +264,7 @@
   }
 }
 
-.paper a:focus-visible {
+.paper :is(a, button):focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 4px;
 }
