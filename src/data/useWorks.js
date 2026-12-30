@@ -29,7 +29,9 @@ export function useWorks() {
         if (!answer.ok) throw new Error(`LABYRINT answered ${answer.status}`)
         const projects = await answer.json()
         const named = projects.filter((project) => project?.name)
-        if (named.length) setWorks(named.map(toWork).map(withOwn))
+        // Some projects are only on this site, so LABYRINT doesn't send them. They go first.
+        const onlyHere = WORKS.filter(({ name }) => OWN[name] && !named.some((project) => project.name === name))
+        if (named.length) setWorks([...onlyHere, ...named.map(toWork)].map(withOwn))
       } catch (error) {
         // No answer? Then the list we started with stays, so the names are there, but nothing opens.
         if (error.name !== 'AbortError') console.warn('Showing the saved list of projects:', error.message)

@@ -6,6 +6,7 @@ export const LABYRINT = 'https://www.labyrintstudio.com/'
 // This list is the reserve: only the names. It shows until LABYRINT has answered, and stays if it doesn't.
 // The most recent first. Spelled as on LABYRINT, whose font has no É.
 export const WORKS = [
+  'Crapule OS',
   'Fortnox',
   'Fox in the Snow',
   'Sveavaccin',
@@ -19,10 +20,16 @@ export const WORKS = [
   'BLG Entertainment',
 ].map((name) => ({ name }))
 
-// What this site adds by itself, for a project that LABYRINT has no text or picture for yet.
+// What this site adds by itself, for a project that LABYRINT has no text or picture for yet, or doesn't have at all.
 // When it gets a page there, take it away here. film: plays without sound. image: the still that shows until it does.
 // seen: what is in the picture, for those who can't see it.
 export const OWN = {
+  'Crapule OS': {
+    slug: 'crapule-os',
+    text: 'An Android launcher built around productivity.',
+    image: '/works/crapule-os/plate.webp',
+    seen: 'The name Crapule OS in white on a plate of black ink',
+  },
   Fortnox: {
     slug: 'fortnox',
     text: 'Under a non-disclosure agreement for now.',
