@@ -120,12 +120,12 @@
   animation: press 0.5s ease-out backwards;
 }
 
-/* me, under the text like a signature: a little smaller than the logo */
+/* me, under the text like a signature: much smaller than the logo */
 .portrait {
   display: block;
-  width: calc(var(--across) * 0.3);
+  width: calc(var(--across) * 0.18);
   height: auto;
-  min-width: 64px;
+  min-width: 44px;
   margin: 1.2em auto 0;
 }
 
